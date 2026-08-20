@@ -1,0 +1,290 @@
+<div class="employee-container">
+  <div class="header">
+    <h2>Employee Management</h2>
+    <button type="button" (click)="addEmployeeForm()">+ Add Employee </button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees">
+        <td>{{ employee.firstName }} </td>
+        <td>{{ employee.lastName }} </td>
+        <td>{{ employee.email }} </td>
+        <td>{{ employee.phone }} </td>
+        <td> {{ employee.department }} </td>
+        <td>{{ employee.designation }}</td>
+        <td>{{ employee.isActive ? 'Active' : 'Inactive' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div
+    *ngIf="showForm"
+    class="form-container">
+    <h2>Add Employee</h2>
+    <div
+      *ngFor="
+        let form of employeeForms;
+        let i = index
+      "
+      class="employee-form">
+      <form [formGroup]="form">
+        <div class="form-row">
+
+          <div>
+            <label>First Name</label>
+            <input type="text" formControlName="firstName">
+            <small class="error" *ngIf=" form.get('firstName')?.touched && form.get('firstName')?.hasError('required') ">
+              First Name is required
+            </small>
+          </div>
+
+          <div>
+            <label>Last Name</label>
+            <input type="text" formControlName="lastName">
+            <small class="error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.hasError('required')">
+              Last Name is required
+            </small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Email</label>
+            <input type="email" formControlName="email">
+
+            <small class="error"
+              *ngIf=" form.get('email')?.touched && form.get('email')?.hasError('required') ">
+              Email is required
+            </small>
+            <small
+              class="error"
+              *ngIf=" form.get('email')?.touched && form.get('email')?.hasError('email')">
+              Please enter a valid email
+            </small>
+          </div>
+
+          <div>
+            <label>Phone</label>
+            <input type="text" formControlName="phone">
+          </div>
+
+        </div>
+
+        <div class="form-row">
+
+          <div>
+            <label>Date of Birth</label>
+            <input type="date" formControlName="dob">
+          </div>
+
+
+          <div>
+            <label>Joining Date</label>
+            <input type="date" formControlName="joiningDate">
+          </div>
+
+        </div>
+
+        <div class="form-row">
+
+          <div>
+            <label>Salary</label>
+            <input type="number" formControlName="salary">
+          </div>
+          <div>
+            <label>Experience</label>
+            <input type="number" formControlName="experienceYears">
+          </div>
+        </div>
+
+        <div>
+
+          <label>Department</label>
+          <select formControlName="department">
+
+            <option value="">
+              Select Department
+            </option>
+
+            <option
+              *ngFor="let department of departments" [value]="department.name"> {{ department.name }}
+            </option>
+          </select>
+        </div>
+
+
+        <div>
+
+          <label>Designation</label>
+          <select formControlName="designation">
+
+            <option value="">
+              Select Designation
+            </option>
+            <option
+              *ngFor="let designation of designations"
+              [value]="designation.name">
+
+              {{ designation.name }}
+
+            </option>
+          </select>
+
+        </div>
+
+
+        <div>
+          <label>Employment Type</label>
+          <select formControlName="employmentType">
+            <option value="">
+              Select Employment Type
+            </option>
+            <option
+              *ngFor="let type of employmentTypes"
+              [value]="type.name">
+
+              {{ type.name }}
+
+            </option>
+          </select>
+        </div>
+
+
+        <div>
+          <label>Work Location</label>
+          <select formControlName="workLocation">
+            <option value="">
+              Select Work Location
+            </option>
+
+            <option
+              *ngFor="let location of workLocations"
+              [value]="location.name">
+
+              {{ location.name }}
+
+            </option>
+          </select>
+        </div>
+
+
+        <div>
+          <label>Blood Group</label>
+          <select formControlName="bloodGroup">
+            <option value="">
+              Select Blood Group
+            </option>
+
+            <option
+              *ngFor="let blood of bloodGroups"
+              [value]="blood.name">
+              {{ blood.name }}
+            </option>
+          </select>
+        </div>
+
+
+        <div>
+          <label>Gender</label>
+          <select formControlName="gender">
+            <option value="">
+              Select Gender
+            </option>
+            <option
+              *ngFor="let gender of genders"
+              [value]="gender.name">
+
+              {{ gender.name }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+
+          <label>Work Mode</label>
+          <select formControlName="workMode">
+
+            <option value="">
+              Select Work Mode
+            </option>
+
+            <option
+              *ngFor="let mode of workModes"
+              [value]="mode.name">
+              {{ mode.name }}
+            </option>
+          </select>
+        </div>
+
+
+        <div>
+          <label>Marital Status</label>
+          <select formControlName="maritalStatus">
+            <option value="">
+              Select Marital Status
+            </option>
+            <option
+              *ngFor="let status of maritalStatuses"
+              [value]="status.name">
+
+              {{ status.name }}
+
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label>Address</label>
+          <textarea
+            formControlName="address">
+          </textarea>
+
+        </div>
+
+        <div>
+          <label>Zip Code</label>
+          <input type="text" formControlName="zipCode">
+
+        </div>
+        <div formArrayName="skills">
+
+          <label>Skills</label>
+          <div
+            *ngFor=" let skill of getSkills(i).controls; let skillIndex = index ">
+            <select [formControlName]="skillIndex">
+
+              <option value="">
+                Select Skill
+              </option>
+
+              <option
+                *ngFor="let item of skillsList"
+                [value]="item.name">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+
+          <button type="button" (click)="addSkill(i)">+ Add Skill</button>
+        </div>
+
+        <div class="form-buttons">
+          <button type="button" (click)="submitEmployee(i)"> Save Employee </button>
+          <button type="button" (click)="removeEmployeeForm(i)"> Cancel </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

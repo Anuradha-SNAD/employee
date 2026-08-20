@@ -1,0 +1,190 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {FormArray,FormBuilder, FormGroup,ReactiveFormsModule, Validators} from '@angular/forms';
+import { forkJoin } from 'rxjs';
+import { Employee } from '../models/employee.model';
+import { DropdownOption } from '../models/dropdown-option.model';
+import { EmployeeService } from '../services/employee.service';
+
+@Component({
+  selector: 'app-employee',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule
+  ],
+  templateUrl: './employee.html',
+  styleUrl: './employee.css'
+})
+export class EmployeeComponent implements OnInit {
+
+  employees: Employee[] = [];
+
+  departments: DropdownOption[] = [];
+  designations: DropdownOption[] = [];
+  employmentTypes: DropdownOption[] = [];
+  workLocations: DropdownOption[] = [];
+  bloodGroups: DropdownOption[] = [];
+  genders: DropdownOption[] = [];
+  workModes: DropdownOption[] = [];
+  maritalStatuses: DropdownOption[] = [];
+  skillsList: DropdownOption[] = [];
+
+  showForm = false;
+
+  employeeFormArray: FormArray;
+
+  constructor(
+    private fb: FormBuilder,
+    private employeeService: EmployeeService
+  ) {
+    this.employeeFormArray = this.fb.array([]);
+  }
+
+  ngOnInit(): void {
+    this.loadEmployees();
+    this.loadDropdowns();
+  }
+
+
+
+  loadEmployees(): void {
+    this.employeeService.getEmployees().subscribe({
+      next: (data) => {
+        this.employees = data;
+      },
+      error: (error) => {
+        console.error('Error loading employees:', error);
+      }
+    });
+  }
+
+
+  loadDropdowns(): void {
+
+    forkJoin({
+      departments: this.employeeService.getDepartments(),
+      designations: this.employeeService.getDesignations(),
+      employmentTypes: this.employeeService.getEmploymentTypes(),
+      workLocations: this.employeeService.getWorkLocations(),
+      bloodGroups: this.employeeService.getBloodGroups(),
+      genders: this.employeeService.getGenders(),
+      workModes: this.employeeService.getWorkModes(),
+      maritalStatuses: this.employeeService.getMaritalStatuses(),
+      skills: this.employeeService.getSkills()
+    }).subscribe({
+      next: (data) => {
+
+        this.departments = data.departments;
+        this.designations = data.designations;
+        this.employmentTypes = data.employmentTypes;
+        this.workLocations = data.workLocations;
+        this.bloodGroups = data.bloodGroups;
+        this.genders = data.genders;
+        this.workModes = data.workModes;
+        this.maritalStatuses = data.maritalStatuses;
+        this.skillsList = data.skills;
+
+      },
+      error: (error) => {
+        console.error('Error loading dropdowns:', error);
+      }
+    });
+
+  }
+
+  createEmployeeForm(): FormGroup {
+    return this.fb.group({
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.email
+        ]
+      ],
+      phone: ['', Validators.required],
+      dob: [''],
+      joiningDate: [''],
+      salary: [0],
+      experienceYears: [0],
+      address: [''],
+      zipCode: [''],
+      department: ['', Validators.required],
+      designation: ['', Validators.required],
+      employmentType: ['', Validators.required],
+      workLocation: ['', Validators.required],
+      bloodGroup: [''],
+      gender: [''],
+      workMode: [''],
+      maritalStatus: [''],
+      profilePicture: [''],
+      resumeDocument: [''],
+      isActive: [true],
+      skills: this.fb.array([])
+
+    });
+
+  }
+
+ addEmployeeForm(): void {
+  if (this.employeeFormArray.length > 0) {
+    return;
+  }
+  this.showForm = true;
+  this.employeeFormArray.push(
+    this.createEmployeeForm()
+  );
+}
+
+  get employeeForms(): FormGroup[] {
+    return this.employeeFormArray.controls as FormGroup[];
+
+  }
+
+  getSkills(index: number): FormArray {
+    return this.employeeForms[index]
+      .get('skills') as FormArray;
+
+  }
+
+  addSkill(employeeIndex: number): void {
+    this.getSkills(employeeIndex).push(
+      this.fb.control('')
+    );
+
+  }
+
+  removeEmployeeForm(index: number): void {
+  this.employeeFormArray.removeAt(index);
+  if (this.employeeFormArray.length === 0) {
+    this.showForm = false;
+  }
+
+}
+
+  submitEmployee(index: number): void {
+  const form = this.employeeForms[index];
+  if (form.invalid) {
+    form.markAllAsTouched();
+    return;
+  }
+
+  const employee: Employee = form.value;
+  this.employeeService.addEmployee(employee).subscribe({
+    next: (data) => {
+      console.log('Employee added:', data);
+      this.employees.push(data);
+      this.employeeFormArray.removeAt(index);
+      this.showForm = false;
+    },
+    error: (error) => {
+      console.error('Error adding employee:', error);
+    }
+  });
+
+}
+
+}
