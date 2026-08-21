@@ -29,6 +29,18 @@ export class EmployeeService {
     );
   }
 
+  updateEmployee(id: string, employee: Employee): Observable<Employee> {
+  return this.http.put<Employee>(
+    `${this.apiUrl}/employees/${id}`,
+    employee
+  );
+  }
+
+  deleteEmployee(id: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/employees/${id}`
+    );
+  }
 
   // Dropdown APIs
 

@@ -7,27 +7,61 @@
   <table>
     <thead>
       <tr>
-        <th>First Name</th>
-        <th>Last Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Department</th>
-        <th>Designation</th>
-        <th>Status</th>
+        <th>ID</th>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>DOB</th>
+            <th>Joining Date</th>
+            <th>Salary</th>
+            <th>Experience Year</th>
+            <th>Address</th>
+            <th>ZipCode</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Employment Type</th>
+            <th>Work Location</th>
+            <th>Blood Group</th>
+            <th>Gender</th>
+            <th>Work Mode</th>
+            <th>Marital Status</th>
+            <th>Is Active</th>
+            <th>Skills</th>
+            <th>Actions</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let employee of employees">
-        <td>{{ employee.firstName }} </td>
-        <td>{{ employee.lastName }} </td>
-        <td>{{ employee.email }} </td>
-        <td>{{ employee.phone }} </td>
-        <td> {{ employee.department }} </td>
-        <td>{{ employee.designation }}</td>
-        <td>{{ employee.isActive ? 'Active' : 'Inactive' }}</td>
-      </tr>
-    </tbody>
-  </table>
+        <td>{{ employee.id }}</td>
+              <td>{{ employee.firstName }}</td>
+              <td>{{ employee.lastName }}</td>
+              <td>{{ employee.email }}</td>
+              <td>{{ employee.phone }}</td>
+              <td>{{ employee.dob | date:'dd-MM-yyyy' }}</td>
+              <td>{{ employee.joiningDate | date:'dd-MM-yyyy' }}</td>
+              <td>{{ employee.salary }}</td>
+              <td>{{ employee.experienceYears }}</td>
+              <td>{{ employee.address }}</td>
+              <td>{{ employee.zipCode }}</td>
+              <td>{{ employee.department }}</td>
+              <td>{{ employee.designation }}</td>
+              <td>{{ employee.employmentType }}</td>
+              <td>{{ employee.workLocation }}</td>
+              <td>{{ employee.bloodGroup }}</td>
+              <td>{{ employee.gender }}</td>
+              <td>{{ employee.workMode }}</td>
+              <td>{{ employee.maritalStatus }}</td>
+              <td>{{ employee.isActive ? 'Active' : 'Inactive' }}</td>
+              <td>{{ employee.skills.join(', ') }}</td>
+              <td>
+                <td class="actions">
+                  <button type="button" class="edit-btn" (click)="editEmployee(employee)">Edit</button>
+                  <button type="button" class="delete-btn"  (click)="deleteEmployee(employee.id!)"> Delete</button>
+                </td>
+             </tr>
+        </tbody>
+      </table>
 
   <div
     *ngIf="showForm"
@@ -281,8 +315,10 @@
         </div>
 
         <div class="form-buttons">
-          <button type="button" (click)="submitEmployee(i)"> Save Employee </button>
-          <button type="button" (click)="removeEmployeeForm(i)"> Cancel </button>
+          <div class="form-buttons">
+          <button type="button" class="save-btn"(click)="submitEmployee(i)"> {{ isEditMode ? 'Update Employee' : 'Save Employee' }}</button>
+          <button type="button"class="cancel-btn"  (click)="removeEmployeeForm(i)"> Cancel </button>
+        </div>
         </div>
       </form>
     </div>

@@ -32,6 +32,9 @@ export class EmployeeComponent implements OnInit {
 
   showForm = false;
 
+  isEditMode = false;
+  editingEmployeeId: string | null = null;
+
   employeeFormArray: FormArray;
 
   constructor(
@@ -46,8 +49,6 @@ export class EmployeeComponent implements OnInit {
     this.loadDropdowns();
   }
 
-
-
   loadEmployees(): void {
     this.employeeService.getEmployees().subscribe({
       next: (data) => {
@@ -58,7 +59,6 @@ export class EmployeeComponent implements OnInit {
       }
     });
   }
-
 
   loadDropdowns(): void {
 
@@ -137,7 +137,7 @@ export class EmployeeComponent implements OnInit {
   this.employeeFormArray.push(
     this.createEmployeeForm()
   );
-}
+  }
 
   get employeeForms(): FormGroup[] {
     return this.employeeFormArray.controls as FormGroup[];
@@ -163,7 +163,7 @@ export class EmployeeComponent implements OnInit {
     this.showForm = false;
   }
 
-}
+  }
 
   submitEmployee(index: number): void {
   const form = this.employeeForms[index];
@@ -173,18 +173,83 @@ export class EmployeeComponent implements OnInit {
   }
 
   const employee: Employee = form.value;
-  this.employeeService.addEmployee(employee).subscribe({
-    next: (data) => {
-      console.log('Employee added:', data);
-      this.employees.push(data);
-      this.employeeFormArray.removeAt(index);
-      this.showForm = false;
-    },
-    error: (error) => {
-      console.error('Error adding employee:', error);
-    }
+  if (this.isEditMode && this.editingEmployeeId) {
+    this.employeeService.updateEmployee(this.editingEmployeeId, employee).subscribe({
+        next: (updatedEmployee) => {
+          const employeeIndex = this.employees.findIndex( e => e.id === this.editingEmployeeId );
+          if (employeeIndex !== -1) {
+            this.employees[employeeIndex] = updatedEmployee;
+          }
+          this.employeeFormArray.clear();
+          this.showForm = false;
+          this.isEditMode = false;
+          this.editingEmployeeId = null;
+        },
+
+        error: (error) => {
+          console.error('Error updating employee:', error);
+        }
+      });
+  } else {
+    this.employeeService.addEmployee(employee) .subscribe({
+        next: (data) => {
+          this.employees.push(data);
+          this.employeeFormArray.clear();
+          this.showForm = false;
+        },
+
+        error: (error) => {
+          console.error('Error adding employee:', error);
+        }
+      });
+  }
+}
+
+  editEmployee(employee: Employee): void {
+  this.isEditMode = true;
+  this.editingEmployeeId = employee.id!;
+  this.showForm = true;
+  this.employeeFormArray.clear();
+  const form = this.createEmployeeForm();
+
+  form.patchValue({
+    firstName: employee.firstName,
+    lastName: employee.lastName,
+    email: employee.email,
+    phone: employee.phone,
+    dob: employee.dob,
+    joiningDate: employee.joiningDate,
+    salary: employee.salary,
+    experienceYears: employee.experienceYears,
+    address: employee.address,
+    zipCode: employee.zipCode,
+    department: employee.department,
+    designation: employee.designation,
+    employmentType: employee.employmentType,
+    workLocation: employee.workLocation,
+    bloodGroup: employee.bloodGroup,
+    gender: employee.gender,
+    workMode: employee.workMode,
+    maritalStatus: employee.maritalStatus,
+    profilePicture: employee.profilePicture,
+    resumeDocument: employee.resumeDocument,
+    isActive: employee.isActive
   });
 
+  this.employeeFormArray.push(form);
+  }
+  
+  deleteEmployee(id: string): void {
+  this.employeeService.deleteEmployee(id).subscribe({
+    next: () => {
+      this.employees = this.employees.filter(
+        employee => employee.id !== id
+      );
+    },
+    error: (error) => {
+      console.error('Error deleting employee:', error);
+    }
+  });
 }
 
 }

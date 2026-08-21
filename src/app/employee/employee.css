@@ -1,7 +1,7 @@
 .employee-container {
-  padding: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  padding: 25px;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
 
@@ -18,42 +18,101 @@
 }
 
 button {
-  padding: 8px 14px;
   border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  background-color: #1976d2;
-  color: white;
+  border-radius: 6px;
+  padding: 8px 14px;
   font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-button:hover {
-  background-color: #125aa0;
+.header button {
+  background-color: #2563eb;
+  color: white;
+}
+
+.header button:hover {
+  background-color: #1d4ed8;
+}
+
+
+.edit-btn {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #d97706;
+}
+
+
+.delete-btn {
+  background-color: #dc2626;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+
+.save-btn {
+  background-color: #16a34a;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #15803d;
+}
+
+
+.cancel-btn {
+  background-color: #6b7280;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #4b5563;
 }
 
 /* Employee Table */
 
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+} 
+
 table {
   width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  margin-bottom: 30px;
+  min-width: 1400px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
 }
 
 th {
-  background-color: #1976d2;
+  background-color: #2563eb;
   color: white;
-  padding: 12px;
+  padding: 12px 10px;
   text-align: left;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 td {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  vertical-align: middle;
 }
 
-tr:hover {
-  background-color: #f5f5f5;
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
 }
 
 /* Add Employee Form */
@@ -142,4 +201,13 @@ textarea {
   font-size: 13px;
   margin-top: 4px;
   font-weight: 500;
+}
+.actions {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.actions button {
+  margin: 2px;
+  min-width: 60px;
 }
