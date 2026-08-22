@@ -1,326 +1,296 @@
 <div class="employee-container">
-  <div class="header">
-    <h2>Employee Management</h2>
-    <button type="button" (click)="addEmployeeForm()">+ Add Employee </button>
+
+  <div class="page-header">
+    <div>
+      <h2>Employee Management</h2>
+      <p class="text-muted mb-0">Manage employee information</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="openAddModal(employeeModal)"><i class="bi bi-plus-lg me-1"></i>Add Employee</button>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-            <th>FirstName</th>
-            <th>LastName</th>
-            <th>Email</th>
-            <th>Phone Number</th>
-            <th>DOB</th>
-            <th>Joining Date</th>
-            <th>Salary</th>
-            <th>Experience Year</th>
-            <th>Address</th>
-            <th>ZipCode</th>
-            <th>Department</th>
-            <th>Designation</th>
-            <th>Employment Type</th>
-            <th>Work Location</th>
-            <th>Blood Group</th>
-            <th>Gender</th>
-            <th>Work Mode</th>
-            <th>Marital Status</th>
-            <th>Is Active</th>
-            <th>Skills</th>
-            <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let employee of employees">
-        <td>{{ employee.id }}</td>
-              <td>{{ employee.firstName }}</td>
-              <td>{{ employee.lastName }}</td>
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Employee Code</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Employment Type</th>
+              <th>Work Location</th>
+              <th>Status</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let employee of employees; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td><span class="employee-code">{{ employee.employeeCode || employee.id }}</span></td>
+              <td class="fw-semibold">{{ employee.firstName }} {{ employee.lastName }}</td>
               <td>{{ employee.email }}</td>
               <td>{{ employee.phone }}</td>
-              <td>{{ employee.dob | date:'dd-MM-yyyy' }}</td>
-              <td>{{ employee.joiningDate | date:'dd-MM-yyyy' }}</td>
-              <td>{{ employee.salary }}</td>
-              <td>{{ employee.experienceYears }}</td>
-              <td>{{ employee.address }}</td>
-              <td>{{ employee.zipCode }}</td>
               <td>{{ employee.department }}</td>
               <td>{{ employee.designation }}</td>
               <td>{{ employee.employmentType }}</td>
               <td>{{ employee.workLocation }}</td>
-              <td>{{ employee.bloodGroup }}</td>
-              <td>{{ employee.gender }}</td>
-              <td>{{ employee.workMode }}</td>
-              <td>{{ employee.maritalStatus }}</td>
-              <td>{{ employee.isActive ? 'Active' : 'Inactive' }}</td>
-              <td>{{ employee.skills.join(', ') }}</td>
-              <td>
-                <td class="actions">
-                  <button type="button" class="edit-btn" (click)="editEmployee(employee)">Edit</button>
-                  <button type="button" class="delete-btn"  (click)="deleteEmployee(employee.id!)"> Delete</button>
-                </td>
-             </tr>
-        </tbody>
-      </table>
-
-  <div
-    *ngIf="showForm"
-    class="form-container">
-    <h2>Add Employee</h2>
-    <div
-      *ngFor="
-        let form of employeeForms;
-        let i = index
-      "
-      class="employee-form">
-      <form [formGroup]="form">
-        <div class="form-row">
-
-          <div>
-            <label>First Name</label>
-            <input type="text" formControlName="firstName">
-            <small class="error" *ngIf=" form.get('firstName')?.touched && form.get('firstName')?.hasError('required') ">
-              First Name is required
-            </small>
-          </div>
-
-          <div>
-            <label>Last Name</label>
-            <input type="text" formControlName="lastName">
-            <small class="error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.hasError('required')">
-              Last Name is required
-            </small>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div>
-            <label>Email</label>
-            <input type="email" formControlName="email">
-
-            <small class="error"
-              *ngIf=" form.get('email')?.touched && form.get('email')?.hasError('required') ">
-              Email is required
-            </small>
-            <small
-              class="error"
-              *ngIf=" form.get('email')?.touched && form.get('email')?.hasError('email')">
-              Please enter a valid email
-            </small>
-          </div>
-
-          <div>
-            <label>Phone</label>
-            <input type="text" formControlName="phone">
-          </div>
-
-        </div>
-
-        <div class="form-row">
-
-          <div>
-            <label>Date of Birth</label>
-            <input type="date" formControlName="dob">
-          </div>
-
-
-          <div>
-            <label>Joining Date</label>
-            <input type="date" formControlName="joiningDate">
-          </div>
-
-        </div>
-
-        <div class="form-row">
-
-          <div>
-            <label>Salary</label>
-            <input type="number" formControlName="salary">
-          </div>
-          <div>
-            <label>Experience</label>
-            <input type="number" formControlName="experienceYears">
-          </div>
-        </div>
-
-        <div>
-
-          <label>Department</label>
-          <select formControlName="department">
-
-            <option value="">
-              Select Department
-            </option>
-
-            <option
-              *ngFor="let department of departments" [value]="department.name"> {{ department.name }}
-            </option>
-          </select>
-        </div>
-
-
-        <div>
-
-          <label>Designation</label>
-          <select formControlName="designation">
-
-            <option value="">
-              Select Designation
-            </option>
-            <option
-              *ngFor="let designation of designations"
-              [value]="designation.name">
-
-              {{ designation.name }}
-
-            </option>
-          </select>
-
-        </div>
-
-
-        <div>
-          <label>Employment Type</label>
-          <select formControlName="employmentType">
-            <option value="">
-              Select Employment Type
-            </option>
-            <option
-              *ngFor="let type of employmentTypes"
-              [value]="type.name">
-
-              {{ type.name }}
-
-            </option>
-          </select>
-        </div>
-
-
-        <div>
-          <label>Work Location</label>
-          <select formControlName="workLocation">
-            <option value="">
-              Select Work Location
-            </option>
-
-            <option
-              *ngFor="let location of workLocations"
-              [value]="location.name">
-
-              {{ location.name }}
-
-            </option>
-          </select>
-        </div>
-
-
-        <div>
-          <label>Blood Group</label>
-          <select formControlName="bloodGroup">
-            <option value="">
-              Select Blood Group
-            </option>
-
-            <option
-              *ngFor="let blood of bloodGroups"
-              [value]="blood.name">
-              {{ blood.name }}
-            </option>
-          </select>
-        </div>
-
-
-        <div>
-          <label>Gender</label>
-          <select formControlName="gender">
-            <option value="">
-              Select Gender
-            </option>
-            <option
-              *ngFor="let gender of genders"
-              [value]="gender.name">
-
-              {{ gender.name }}
-            </option>
-          </select>
-        </div>
-
-        <div>
-
-          <label>Work Mode</label>
-          <select formControlName="workMode">
-
-            <option value="">
-              Select Work Mode
-            </option>
-
-            <option
-              *ngFor="let mode of workModes"
-              [value]="mode.name">
-              {{ mode.name }}
-            </option>
-          </select>
-        </div>
-
-
-        <div>
-          <label>Marital Status</label>
-          <select formControlName="maritalStatus">
-            <option value="">
-              Select Marital Status
-            </option>
-            <option
-              *ngFor="let status of maritalStatuses"
-              [value]="status.name">
-
-              {{ status.name }}
-
-            </option>
-          </select>
-        </div>
-
-        <div>
-          <label>Address</label>
-          <textarea
-            formControlName="address">
-          </textarea>
-
-        </div>
-
-        <div>
-          <label>Zip Code</label>
-          <input type="text" formControlName="zipCode">
-
-        </div>
-        <div formArrayName="skills">
-
-          <label>Skills</label>
-          <div
-            *ngFor=" let skill of getSkills(i).controls; let skillIndex = index ">
-            <select [formControlName]="skillIndex">
-
-              <option value="">
-                Select Skill
-              </option>
-
-              <option
-                *ngFor="let item of skillsList"
-                [value]="item.name">
-                {{ item.name }}
-              </option>
-            </select>
-          </div>
-
-          <button type="button" (click)="addSkill(i)">+ Add Skill</button>
-        </div>
-
-        <div class="form-buttons">
-          <div class="form-buttons">
-          <button type="button" class="save-btn"(click)="submitEmployee(i)"> {{ isEditMode ? 'Update Employee' : 'Save Employee' }}</button>
-          <button type="button"class="cancel-btn"  (click)="removeEmployeeForm(i)"> Cancel </button>
-        </div>
-        </div>
-      </form>
+              <td><span class="badge" [class.bg-success]="employee.isActive" [class.bg-secondary]="!employee.isActive">{{ employee.isActive ? 'Active' : 'Inactive' }}</span></td>
+              <td class="text-center text-nowrap">
+                <button type="button" class="btn btn-outline-primary btn-sm action-btn me-2" title="Edit" (click)="openEditModal(employee, employeeModal)"><i class="bi bi-pencil-fill"></i></button>
+                <button type="button" class="btn btn-outline-danger btn-sm action-btn" title="Delete" (click)="confirmDelete(employee, deleteModal)"><i class="bi bi-trash-fill"></i></button>
+              </td>
+            </tr>
+            <tr *ngIf="employees.length === 0">
+              <td colspan="11" class="text-center py-5 text-muted"><i class="bi bi-people fs-2 d-block mb-2"></i>No employees found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
+
 </div>
+
+<ng-template #employeeModal let-modal>
+  <div class="modal-header">
+    <div>
+      <h5 class="modal-title mb-1">{{ isEditMode ? 'Update Employee' : 'Add Employee' }}</h5>
+      <small class="text-muted">{{ isEditMode ? 'Update employee information' : 'Enter employee information' }}</small>
+    </div>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="employeeForms[0]">
+
+      <div class="section-title"><i class="bi bi-person-fill me-2"></i>Basic Information</div>
+
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <label class="form-label">Employee Code <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="employeeCode" [class.is-invalid]="isInvalid(0, 'employeeCode')">
+          <div class="invalid-feedback">{{ getControlError(0, 'employeeCode') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">First Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="firstName" [class.is-invalid]="isInvalid(0, 'firstName')">
+          <div class="invalid-feedback">{{ getControlError(0, 'firstName') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Last Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="lastName" [class.is-invalid]="isInvalid(0, 'lastName')">
+          <div class="invalid-feedback">{{ getControlError(0, 'lastName') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email <span class="text-danger">*</span></label>
+          <input type="email" class="form-control" formControlName="email" [class.is-invalid]="isInvalid(0, 'email')">
+          <div class="invalid-feedback">{{ getControlError(0, 'email') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phone <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="phone" maxlength="10" [class.is-invalid]="isInvalid(0, 'phone')">
+          <div class="invalid-feedback">{{ getControlError(0, 'phone') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" formControlName="dob" [class.is-invalid]="isInvalid(0, 'dob')">
+          <div class="invalid-feedback">{{ getControlError(0, 'dob') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Joining Date <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" formControlName="joiningDate" [class.is-invalid]="isInvalid(0, 'joiningDate')">
+          <div class="invalid-feedback">{{ getControlError(0, 'joiningDate') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Salary <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" formControlName="salary" [class.is-invalid]="isInvalid(0, 'salary')">
+          <div class="invalid-feedback">{{ getControlError(0, 'salary') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Experience (Years) <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" formControlName="experienceYears" [class.is-invalid]="isInvalid(0, 'experienceYears')">
+          <div class="invalid-feedback">{{ getControlError(0, 'experienceYears') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Zip Code <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="zipCode" [class.is-invalid]="isInvalid(0, 'zipCode')">
+          <div class="invalid-feedback">{{ getControlError(0, 'zipCode') }}</div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Address <span class="text-danger">*</span></label>
+          <textarea class="form-control" rows="2" formControlName="address" [class.is-invalid]="isInvalid(0, 'address')"></textarea>
+          <div class="invalid-feedback">{{ getControlError(0, 'address') }}</div>
+        </div>
+
+      </div>
+
+      <div class="section-title mt-4"><i class="bi bi-briefcase-fill me-2"></i>Employment Information</div>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Department <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="department" [class.is-invalid]="isInvalid(0, 'department')">
+            <option value="">Select Department</option>
+            <option *ngFor="let department of departments" [value]="department.name">{{ department.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'department') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Designation <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="designation" [class.is-invalid]="isInvalid(0, 'designation')">
+            <option value="">Select Designation</option>
+            <option *ngFor="let designation of designations" [value]="designation.name">{{ designation.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'designation') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Employment Type <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="employmentType" [class.is-invalid]="isInvalid(0, 'employmentType')">
+            <option value="">Select Employment Type</option>
+            <option *ngFor="let type of employmentTypes" [value]="type.name">{{ type.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'employmentType') }}</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Work Location <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="workLocation" [class.is-invalid]="isInvalid(0, 'workLocation')">
+            <option value="">Select Work Location</option>
+            <option *ngFor="let location of workLocations" [value]="location.name">{{ location.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'workLocation') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Blood Group <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="bloodGroup" [class.is-invalid]="isInvalid(0, 'bloodGroup')">
+            <option value="">Select Blood Group</option>
+            <option *ngFor="let blood of bloodGroups" [value]="blood.name">{{ blood.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'bloodGroup') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Work Mode <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="workMode" [class.is-invalid]="isInvalid(0, 'workMode')">
+            <option value="">Select Work Mode</option>
+            <option *ngFor="let mode of workModes" [value]="mode.name">{{ mode.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'workMode') }}</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Marital Status <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="maritalStatus" [class.is-invalid]="isInvalid(0, 'maritalStatus')">
+            <option value="">Select Marital Status</option>
+            <option *ngFor="let status of maritalStatuses" [value]="status.name">{{ status.name }}</option>
+          </select>
+          <div class="invalid-feedback">{{ getControlError(0, 'maritalStatus') }}</div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label d-block">Gender <span class="text-danger">*</span></label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Male" id="male">
+            <label class="form-check-label" for="male">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Female" id="female">
+            <label class="form-check-label" for="female">Female</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Other" id="other">
+            <label class="form-check-label" for="other">Other</label>
+          </div>
+          <div class="text-danger small mt-1" *ngIf="isInvalid(0, 'gender')">{{ getControlError(0, 'gender') }}</div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Skills</label>
+          <div formArrayName="skills">
+            <div class="row g-2 mb-2" *ngFor="let skill of getSkills(0).controls; let skillIndex = index">
+              <div class="col">
+                <select class="form-select" [formControlName]="skillIndex">
+                  <option value="">Select Skill</option>
+                  <option *ngFor="let item of skillsList" [value]="item.name">{{ item.name }}</option>
+                </select>
+              </div>
+              <div class="col-auto">
+                <button type="button" class="btn btn-outline-danger" (click)="removeSkill(0, skillIndex)"><i class="bi bi-trash"></i></button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-primary btn-sm mt-1" (click)="addSkill(0)"><i class="bi bi-plus-lg me-1"></i>Add Skill</button>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Profile Picture</label>
+          <input type="text" class="form-control" formControlName="profilePicture" placeholder="Profile picture URL">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Resume Document</label>
+          <input type="text" class="form-control" formControlName="resumeDocument" placeholder="Resume document URL">
+        </div>
+
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" formControlName="isActive" id="isActive">
+            <label class="form-check-label" for="isActive">Employee is Active</label>
+          </div>
+        </div>
+
+      </div>
+
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-light border" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-primary" [disabled]="isSaving" (click)="submitEmployee()"><i class="bi me-1" [class.bi-check-lg]="!isSaving" [class.bi-arrow-repeat]="isSaving"></i>{{ isSaving ? 'Saving...' : (isEditMode ? 'Update Employee' : 'Save Employee') }}</button>
+  </div>
+</ng-template>
+
+<ng-template #deleteModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Confirm Delete</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body text-center py-4">
+    <i class="bi bi-exclamation-triangle-fill text-danger display-5"></i>
+    <h5 class="mt-3">Are you sure?</h5>
+    <p class="text-muted mb-0">This employee will be permanently deleted.</p>
+  </div>
+  <div class="modal-footer justify-content-center">
+    <button type="button" class="btn btn-light border" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-danger" [disabled]="isDeleting" (click)="deleteEmployee()"><i class="bi bi-trash-fill me-1"></i>{{ isDeleting ? 'Deleting...' : 'Delete' }}</button>
+  </div>
+</ng-template>

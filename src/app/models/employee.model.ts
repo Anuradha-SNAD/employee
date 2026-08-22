@@ -1,5 +1,6 @@
 export interface Employee {
   id?: string;
+  employeeCode?: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -18,8 +19,8 @@ export interface Employee {
   gender: string;
   workMode: string;
   maritalStatus: string;
-  profilePicture: string;
-  resumeDocument: string;
+  profilePicture?: string;
+  resumeDocument?: string;
   isActive: boolean;
   skills: string[];
 }
